@@ -18,6 +18,8 @@
       self.nixosModules.emacs
       self.nixosModules.libreoffice
 
+      self.nixosModules.calibre
+
       self.nixosModules.obs-studio
       self.nixosModules.davinci-resolve
 
