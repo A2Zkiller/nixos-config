@@ -17,6 +17,8 @@
       self.nixosModules.base
       self.nixosModules.gpg
 
+      self.nixosModules.perl
+
       self.nixosModules.hjem
     ];
 
