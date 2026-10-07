@@ -4,5 +4,9 @@
     environment.systemPackages = [
       pkgs.calibre
     ];
+
+    fonts.packages = [
+      pkgs.atkinson-hyperlegible
+    ];
   };
 }
