@@ -13,7 +13,7 @@
       self.nixosModules.desktop
       self.nixosModules.gaming
 
-      self.nixosModules.mullvad
+      self.nixosModules.proton-vpn
 
       self.nixosModules.emacs
       self.nixosModules.libreoffice
