@@ -8,36 +8,33 @@
     self',
     ...
   }: {
-    packages.myNoctalia = inputs.wrappers.wrappers.noctalia-shell.wrap {
+    packages.myNoctalia = inputs.wrappers.wrappers.noctalia.wrap {
       inherit pkgs;
 
-      package = pkgs.noctalia-shell;
-
-      # settings = (builtins.fromJSON (builtins.readFile ./noctalia.json)).settings;
-
       settings = {
-        colorSchemes = {
-          darkMode = true;
-          predefinedScheme = "Catppuccin";
-          useWallpaperColors = false;
+        theme = {
+          mode = "dark";
+          source = "builtin";
+          builtin = "Catppuccin";
         };
 
-        bar = {
-          outerCorners = false;
+        bar.main = {
+          position = "top";
 
-          widgets = {
-            left = [
-              {
-                clockColor = "none";
-                customFont = "";
-                formatHorizontal = "h:mm AP ddd, MMM dd yyyy";
-                formatVertical = "HH mm - dd MM";
-                id = "Clock";
-                tooltipFormat = "HH:mm";
-                useCustomFont = false;
-              }
-            ];
-          };
+          margin_ends = 0;
+          margin_edge = 0;
+          radius = 0;
+
+          start = ["clock"];
+          center = ["workspaces"];
+          end = ["tray" "notifications" "battery" "volume" "brightness" "control-center"];
+        };
+
+        widget.clock = {
+          type = "clock";
+          format = "{:%-I:%M %p %a, %b %d %Y}";
+          vertical_format = "{:%H\n%M\n-\n%d\n%m}";
+          tooltip_format = "{:%H:%M}";
         };
 
         wallpaper.enabled = false;

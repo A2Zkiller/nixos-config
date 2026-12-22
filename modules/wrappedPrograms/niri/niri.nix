@@ -144,7 +144,7 @@
 
 	  "Mod+Shift+P".power-off-monitors = _: {};
 
-          "Mod+S".spawn-sh = "${lib.getExe self'.packages.myNoctalia} ipc call launcher toggle";
+          "Mod+S".spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg panel-toggle launcher";
 
           "Mod+G".fullscreen-window = _: {};
           "Mod+M".maximize-column = _: {};
