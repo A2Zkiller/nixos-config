@@ -1,12 +1,15 @@
-{self, inputs, ...}: {
+{
+  self,
+  inputs,
+  ...
+}: {
   flake.nixosModules.davinci-resolve = {pkgs, ...}: {
     imports = [
       self.nixosModules.ffmpeg
     ];
 
     environment.systemPackages = [
-      pkgs.davinci-resolve-studio
-      # (pkgs.callPackage ./_davinci-resolve-package.nix { studioVariant = true; })
+      (pkgs.callPackage ./_davinci-resolve-package.nix { studioVariant = true; })
     ];
 
     environment.variables = {
@@ -16,7 +19,7 @@
     hardware.graphics = {
       enable = true;
       extraPackages = [
-	pkgs.mesa.opencl
+        pkgs.mesa.opencl
       ];
     };
   };
